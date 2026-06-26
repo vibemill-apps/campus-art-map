@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CampusArt Mapper</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            height: 100vh;
+            font-family: system-ui, -apple-system, sans-serif;
+        }
+        #sidebar {
+            width: 340px;
+            background: #f8f9fa;
+            padding: 16px;
+            overflow-y: auto;
+            border-right: 1px solid #ddd;
+            box-shadow: 2px 0 8px rgba(0,0,0,0.05);
+        }
+        #sidebar h1 {
+            font-size: 1.4rem;
+            margin: 0 0 8px 0;
+            color: #2c3e50;
+        }
+        #sidebar p.subtitle {
+            font-size: 0.85rem;
+            color: #7f8c8d;
+            margin: 0 0 16px 0;
+        }
+        #filter-bar {
+            margin-bottom: 12px;
+        }
+        #filter-bar select {
+            width: 100%;
+            padding: 6px 10px;
+            border: 1px solid #ccc;
+            border-radius: 6px;
+            font-size: 0.9rem;
+        }
+        #list-container {
+            max-height: calc(100vh - 180px);
+            overflow-y: auto;
+        }
+        .point-card {
+            background: white;
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            transition: box-shadow 0.2s, border-color 0.2s;
+        }
+        .point-card:hover {
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        .point-card.active {
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52,152,219,0.3);
+        }
+        .point-card h3 {
+            margin: 0 0 4px 0;
+            font-size: 1rem;
+            color: #2c3e50;
+        }
+        .point-card .meta {
+            font-size: 0.8rem;
+            color: #7f8c8d;
+            display: flex;
+            gap: 8px;
+        }
+        .point-card .artist {
+            font-weight: 500;
+        }
+        #map-container {
+            flex: 1;
+        }
+        #map {
+            height: 100%;
+            width: 100%;
+        }
+        .leaflet-popup-content {
+            font-size: 0.9rem;
+        }
+        .leaflet-popup-content h3 {
+            margin: 0 0 4px 0;
+        }
+        #add-form {
+            margin-top: 12px;
+            border-top: 1px solid #ddd;
+            padding-top: 12px;
+        }
+        #add-form h3 {
+            font-size: 0.9rem;
+            margin: 0 0 8px 0;
+        }
+        #add-form input, #add-form textarea, #add-form select {
+            width: 100%;
+            box-sizing: border-box;
+            padding: 6px;
+            margin-bottom: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            font-size: 0.8rem;
+        }
+        #add-form button {
+            width: 100%;
+            padding: 8px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        #add-form button:hover {
+            background: #2980b9;
+        }
+        @media (max-width: 768px) {
+            body {
+                flex-direction: column;
+            }
+            #sidebar {
+                width: 100%;
+                height: 40vh;
+                border-right: none;
+                border-bottom: 1px solid #ddd;
+            }
+            #list-container {
+                max-height: calc(40vh - 120px);
+            }
+            #map-container {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="sidebar">
+        <h1>🎨 CampusArt Mapper</h1>
+        <p class="subtitle">Discover public art on campus</p>
+        <div id="filter-bar">
+            <select id="category-filter" onchange="filterPoints()">
+                <option value="all">All Art</option>
+                <option value="mural">Murals</option>
+                <option value="sculpture">Sculptures</option>
+                <option value="mosaic">Mosaics</option>
+                <option value="other">Other</option>
+            </select>
+        </div>
+        <div id="list-container">
+            <!-- Cards injected by JS -->
+        </div>
+        <div id="add-form">
+            <h3>➕ Add Artwork</h3>
+            <input type="text" id="new-name" placeholder="Artwork name" />
+            <input type="text" id="new-artist" placeholder="Artist name" />
+            <textarea id="new-description" placeholder="Description (optional)" rows="2"></textarea>
+            <select id="new-category">
+                <option value="mural">Mural</option>
+                <option value="sculpture">Sculpture</option>
+                <option value="mosaic">Mosaic</option>
+                <option value="other">Other</option>
+            </select>
+            <select id="new-accessibility">
+                <option value="public">Public</option>
+                <option value="wheelchair">Wheelchair accessible</option>
+                <option value="limited">Limited access</option>
+            </select>
+            <button onclick="addArtwork()">Submit</button>
+        </div>
+    </div>
+    <div id="map-container">
+        <div id="map"></div>
+    </div>
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+<!-- idk -->
